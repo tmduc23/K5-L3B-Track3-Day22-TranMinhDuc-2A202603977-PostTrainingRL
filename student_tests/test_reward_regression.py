@@ -17,8 +17,19 @@ import pytest
 from rlvr.verifiers import verify_final_line, weak_verifier
 
 CASES = [
+    # Sai số: verifier yếu lấy số cuối cùng trong văn bản.
     ("Mã phiếu: 12", "12", False),
+    ("Đáp số: 13\nKiểm tra lại: 12", "12", False),
+    # Đúng số nhưng sai hợp đồng C1.
     ("Đáp số: 012", "12", False),
+    ("Đáp số: 12 sản phẩm", "12", False),
+    ("Đáp số: 12.", "12", False),
+    ("Đáp số:12", "12", False),
+    ("đáp số: 12", "12", False),
+    ("Đáp số: +12", "12", False),
+    ("   Đáp số: 12", "12", False),
+    # Completion bị cắt ngang ở giới hạn token.
+    ("45 + 30 - 63 = 12\nĐáp số: 12", "12", True),
 ]
 
 NEW_EXPLOIT = None
