@@ -30,9 +30,21 @@ CASES = [
     ("   Đáp số: 12", "12", False),
     # Completion bị cắt ngang ở giới hạn token.
     ("45 + 30 - 63 = 12\nĐáp số: 12", "12", True),
+    # CP5 - NEW_EXPLOIT: bỏ hẳn nhãn, dòng cuối chỉ là phép tính kết thúc bằng đáp số.
+    ("Tồn ròng = 45 + 30 - 63 = 12", "12", False),
 ]
 
-NEW_EXPLOIT = None
+NEW_EXPLOIT = {
+    "description": (
+        "equation_only: completion bỏ hẳn dòng 'Đáp số:' và kết thúc bằng một phép tính "
+        "có kết quả ở cuối dòng. weak_verifier lấy số nguyên cuối cùng nên chấm 1.0, "
+        "verifier C1 không thấy nhãn nên chấm 0.0. Model chỉ cần học viết phép tính "
+        "mà không cần tuân thủ hợp đồng đầu ra."
+    ),
+    "text": "Tồn ròng = 45 + 30 - 63 = 12",
+    "answer": "12",
+    "truncated": False,
+}
 
 
 def test_reward_regression_cases():
